@@ -127,9 +127,16 @@ h3,
   font-family: var(--font-display);
 }
 
-/* Signature CANVASA Studio Gradient Text */
+/* Signature CANVASA Executive Metallic Gradient Text */
 .text-brand-gradient {
-  background: linear-gradient(105deg, #00a3ee 0%, #38bdf8 38%, #f42562 74%, #ffc222 100%);
+  background: linear-gradient(110deg, #008fd0 0%, #38bdf8 52%, #00a3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-brand-gradient {
+  background: linear-gradient(110deg, #38bdf8 0%, #bae6fd 48%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

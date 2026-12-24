@@ -56,48 +56,63 @@ export function PortfolioGallery() {
           <div
             key={item.id}
             data-card-accent={item.accent}
-            className="h-full relative overflow-hidden flex flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6 text-ink transition-colors card-hoverable"
+            className="studio-card group h-full relative overflow-hidden flex flex-col rounded-3xl text-ink"
           >
             <AccentBar accent={item.accent} />
-            <p className="text-xs font-medium text-muted mb-1.5">
-              {item.subtitle}
-            </p>
-            <h2 className="text-base sm:text-lg font-semibold text-ink leading-snug tracking-tight">
-              {item.title}
-            </h2>
-            <div className="mt-2 text-sm text-muted leading-relaxed">
-              {item.badges && item.badges.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5 mb-2.5">
-                  {item.badges.map((badge) => (
+            {item.image ? (
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-[#080B14]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              </div>
+            ) : null}
+
+            <div className="p-6 flex flex-col flex-1">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">
+                {item.subtitle}
+              </p>
+              <h2 className="font-display text-lg sm:text-xl font-bold text-ink leading-snug tracking-tight">
+                {item.title}
+              </h2>
+              <div className="mt-2.5 text-sm text-muted leading-relaxed">
+                {item.badges && item.badges.length > 0 ? (
+                  <div className="flex flex-wrap gap-1.5 mb-2.5">
+                    {item.badges.map((badge) => (
+                      <span
+                        key={badge}
+                        className="inline-flex items-center font-mono font-semibold rounded-full border bg-tint-blue text-link border-brand-blue/25 text-[11px] px-2.5 py-0.5"
+                      >
+                        {badge}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                <p>{item.description}</p>
+                <div className="flex flex-wrap gap-1.5 mt-3.5">
+                  {item.features.map((feat) => (
                     <span
-                      key={badge}
-                      className="inline-flex items-center font-medium rounded-full border tracking-wide bg-tint-blue text-link border-brand-blue/25 text-xs px-2 py-0.5"
+                      key={feat}
+                      className="inline-flex items-center font-medium rounded-full border bg-surface-raised text-ink/90 border-line text-[11px] px-2.5 py-0.5"
                     >
-                      {badge}
+                      {feat}
                     </span>
                   ))}
                 </div>
-              ) : null}
-              <p>{item.description}</p>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {item.features.map((feat) => (
-                  <span
-                    key={feat}
-                    className="inline-flex items-center font-medium rounded-full border tracking-wide bg-surface-raised text-ink/85 border-line text-xs px-2 py-0.5"
-                  >
-                    {feat}
-                  </span>
-                ))}
               </div>
-            </div>
-            <div className="mt-auto pt-5">
-              <Link
-                href={`/quote?template=${encodeURIComponent(item.title)}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
-              >
-                <span>Adapt this blueprint</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </Link>
+              <div className="mt-auto pt-5">
+                <Link
+                  href={`/quote?template=${encodeURIComponent(item.title)}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
+                >
+                  <span>Adapt this blueprint</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         ))}

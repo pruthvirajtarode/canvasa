@@ -458,10 +458,22 @@ export interface PortfolioBlueprint {
   title: string;
   accent: AccentTone;
   badges?: string[];
+  image?: string;
   description: string;
   features: string[];
   featured?: boolean;
 }
+
+export const TECH_ECOSYSTEM = [
+  "Next.js & React",
+  "Flutter & Native",
+  "LLM & Voice AI",
+  "WhatsApp Business API",
+  "ONDC Network",
+  "Meta CAPI & GA4",
+  "Q-Commerce Ads",
+  "AWS & DevOps",
+] as const;
 
 export const PORTFOLIO_BLUEPRINTS: PortfolioBlueprint[] = [
   {
@@ -471,6 +483,7 @@ export const PORTFOLIO_BLUEPRINTS: PortfolioBlueprint[] = [
     title: "Food & Café Delivery",
     accent: "blue",
     badges: ["Foodi", "FoodieGo", "CafeNest"],
+    image: "/images/blueprint-food.jpg",
     description:
       "Pre-architected and customizable food and café ordering and delivery mobile app templates featuring live rider GPS tracking.",
     features: [
@@ -487,6 +500,7 @@ export const PORTFOLIO_BLUEPRINTS: PortfolioBlueprint[] = [
     title: "Real Estate",
     accent: "magenta",
     badges: ["Findora"],
+    image: "/images/blueprint-realestate.jpg",
     description:
       "Property discovery portal engineered for buy, rent, commercial, and plot search/filtering alongside verified listings and virtual tours.",
     features: [
@@ -502,6 +516,7 @@ export const PORTFOLIO_BLUEPRINTS: PortfolioBlueprint[] = [
     subtitle: "WhatsApp Mini-Apps & In-Chat Checkout",
     title: "Conversational Commerce",
     accent: "yellow",
+    image: "/images/blueprint-commerce.jpg",
     description:
       "Native product catalogs, automated appointment/seat booking, and instant UPI checkout built directly inside WhatsApp via the WhatsApp Business API.",
     features: [
