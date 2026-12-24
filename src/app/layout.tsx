@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ToastProvider } from "@/components/ToastProvider";
 import { SITE } from "@/data/site";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -12,12 +23,19 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${SITE.name} | ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
   },
-  description: `${SITE.name} — ${SITE.tagline} A full-service brand and digital agency uniting AI Automations, Web & App Development, Performance & Growth Marketing, and Branding & Digital Marketing.`,
+  description: `${SITE.name} — ${SITE.tagline} Next-generation brand, AI automation, digital engineering, and performance growth agency.`,
   icons: {
     icon: "/icon.svg",
   },
@@ -26,7 +44,7 @@ export const metadata: Metadata = {
 const themeInitScript = `(() => {
   try {
     const root = document.documentElement;
-    const saved = localStorage.getItem("theme") || "light";
+    const saved = localStorage.getItem("canvasa-theme") || "dark";
     const resolved = saved === "system"
       ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
       : saved;
@@ -44,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${plusJakarta.variable}`}
+      className={`h-full antialiased dark ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans bg-page text-ink">

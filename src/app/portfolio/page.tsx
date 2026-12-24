@@ -16,16 +16,16 @@ export default function PortfolioPage() {
         <section className="py-[var(--hero-y)] bg-page border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2 hero-enter">
-              <span className="inline-flex items-center font-medium rounded-full border tracking-wide bg-tint-blue text-link border-brand-blue/25 text-xs px-2.5 py-1">
-                Capabilities Portfolio
+              <span className="inline-flex items-center font-mono font-medium rounded-full border tracking-wider uppercase bg-tint-blue text-link border-brand-blue/25 text-[11px] px-3 py-1">
+                01 / Capabilities Portfolio
               </span>
-              <span className="inline-flex items-center font-medium rounded-full border tracking-wide bg-surface-raised text-ink/85 border-line text-xs px-2.5 py-1">
-                Templates &amp; Solution Types
+              <span className="inline-flex items-center font-mono font-medium rounded-full border tracking-wide bg-surface-raised text-ink/85 border-line text-[11px] px-3 py-1">
+                8 Launch-Ready Blueprints
               </span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.12] max-w-3xl hero-enter hero-delay-1">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-ink leading-[1.06] max-w-3xl hero-enter hero-delay-1">
               Pre-architected vertical templates &amp;{" "}
-              <span className="text-brand-blue">solution blueprints</span>
+              <span className="text-brand-gradient">solution blueprints</span>
             </h1>
             <p className="text-base sm:text-lg text-muted max-w-2xl leading-relaxed hero-enter hero-delay-2">
               Launch faster with proven mobile app templates, vertical web

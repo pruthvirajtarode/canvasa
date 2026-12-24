@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export function FinalCtaSection({
-  eyebrow = "Start a Conversation",
-  heading = "Ready to build your canvas?",
-  description = "Share your service category, timeline, and budget range for a structured quote, or reach out with general questions.",
+  eyebrow = "06 / START A PROJECT",
+  heading = "Ready to paint on a bigger canvas?",
+  description = "Bring your product, AI automation, growth, or brand vision under one roof. Share your goals and timeline for a structured agency roadmap.",
 }: {
   eyebrow?: string;
   heading?: string;
@@ -12,39 +12,72 @@ export function FinalCtaSection({
 }) {
   return (
     <section
-      className="py-[var(--section-y-tight)] bg-inverse text-inverse-ink border-t border-inverse-line"
+      className="py-[var(--section-y)] relative overflow-hidden"
       aria-labelledby="final-cta-heading"
     >
-      <div
-        data-reveal=""
-        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5"
-      >
-        <div className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-brand-yellow text-on-yellow text-xs font-bold uppercase tracking-wider">
-          {eyebrow}
-        </div>
-        <h2
-          id="final-cta-heading"
-          className="text-3xl sm:text-4xl font-extrabold tracking-tight"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          data-reveal=""
+          className="relative overflow-hidden rounded-3xl border border-inverse-line bg-inverse text-inverse-ink px-6 py-14 sm:px-12 sm:py-20 text-center shadow-2xl"
         >
-          {heading}
-        </h2>
-        <p className="text-base text-inverse-muted max-w-2xl mx-auto leading-relaxed">
-          {description}
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Link
-            href="/quote"
-            className="btn-motion inline-flex items-center justify-center font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 focus-visible:ring-offset-inverse select-none cursor-pointer bg-brand-blue text-white hover:bg-brand-blue-hover active:bg-brand-blue shadow-xs text-base px-5 py-2.5 gap-2.5 w-full sm:w-auto"
-          >
-            <span>Request a Quote</span>
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/contact"
-            className="btn-motion inline-flex items-center justify-center font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 focus-visible:ring-offset-inverse select-none cursor-pointer border bg-transparent hover:border-muted/60 text-base px-5 py-2.5 gap-2.5 w-full sm:w-auto border-inverse-line text-inverse-ink hover:bg-inverse-raised"
-          >
-            <span>Contact Us</span>
-          </Link>
+          {/* CANVASA Signature Corner Brackets */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-5 left-5 w-10 h-10 border-t-[3px] border-l-[3px] border-brand-blue rounded-tl-lg"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-5 right-5 w-10 h-10 border-t-[3px] border-r-[3px] border-brand-magenta rounded-tr-lg"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-5 left-5 w-10 h-10 border-b-[3px] border-l-[3px] border-brand-yellow rounded-bl-lg"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-5 right-5 w-10 h-10 border-b-[3px] border-r-[3px] border-white/25 rounded-br-lg"
+          />
+
+          {/* Subtle internal radial glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[16rem] rounded-full opacity-30 blur-3xl"
+            style={{
+              background:
+                "linear-gradient(90deg, #00a3ee 0%, #e1144d 55%, #ffc222 100%)",
+            }}
+          />
+
+          <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand-yellow">
+              {eyebrow}
+            </p>
+            <h2
+              id="final-cta-heading"
+              className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.08]"
+            >
+              {heading}
+            </h2>
+            <p className="text-sm sm:text-base text-inverse-muted max-w-2xl mx-auto leading-relaxed">
+              {description}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+              <Link
+                href="/quote"
+                className="btn-motion btn-glow inline-flex items-center justify-center font-semibold rounded-full bg-brand-blue text-white hover:bg-brand-blue-hover text-sm sm:text-base px-7 py-3.5 gap-2 w-full sm:w-auto"
+              >
+                <span>Request a Project Quote</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/contact"
+                className="btn-motion inline-flex items-center justify-center font-semibold rounded-full border border-inverse-line bg-inverse-raised text-inverse-ink hover:border-white/30 text-sm sm:text-base px-7 py-3.5 gap-2 w-full sm:w-auto"
+              >
+                <span>Book a Discovery Call</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>
