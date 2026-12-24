@@ -95,7 +95,7 @@ export function Navbar() {
 
           <Link
             href="/quote"
-            className="btn-motion btn-glow inline-flex items-center justify-center font-semibold rounded-full bg-brand-blue text-white hover:bg-brand-blue-hover text-xs px-4 py-2.5 gap-1.5 select-none"
+            className="btn-motion inline-flex items-center justify-center font-semibold rounded-full bg-ink text-page hover:opacity-90 text-xs px-4 py-2.5 gap-1.5 select-none shadow-xs"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

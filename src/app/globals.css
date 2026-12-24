@@ -12,37 +12,37 @@
   --footer-pt: clamp(3.5rem, 5vw, 4.75rem);
   --footer-pb: clamp(2rem, 3vw, 2.5rem);
 
-  /* Architectural Light Mode */
-  --color-page: #f7f8fb;
+  /* Editorial Porcelain Gallery Light Mode (Signature Default) */
+  --color-page: #fafbfd;
   --color-surface: #ffffff;
-  --color-surface-raised: #eef1f7;
-  --color-ink: #090d16;
+  --color-surface-raised: #f2f4f9;
+  --color-ink: #0b0f1a;
   --color-muted: #525d73;
-  --color-line: #dfe4ee;
+  --color-line: #e4e8f1;
 
   --color-brand-blue: #008fd0;
   --color-brand-blue-hover: #0077b0;
-  --color-link: #0078b8;
-  --color-tint-blue: rgba(0, 143, 208, 0.1);
+  --color-link: #0074b2;
+  --color-tint-blue: rgba(0, 143, 208, 0.09);
 
   --color-brand-magenta: #e1144d;
-  --color-magenta-text: #cf1046;
-  --color-tint-pink: rgba(225, 20, 77, 0.1);
+  --color-magenta-text: #c91044;
+  --color-tint-pink: rgba(225, 20, 77, 0.09);
   --color-pink-text: #be123c;
 
-  --color-brand-yellow: #ffc222;
-  --color-on-yellow: #090d16;
+  --color-brand-yellow: #f5b301;
+  --color-on-yellow: #0b0f1a;
 
-  --color-inverse: #070a12;
-  --color-inverse-raised: #101626;
+  --color-inverse: #080b14;
+  --color-inverse-raised: #111726;
   --color-inverse-ink: #f8fafc;
-  --color-inverse-muted: #98a4bc;
-  --color-inverse-line: #1d263b;
+  --color-inverse-muted: #9aa7bf;
+  --color-inverse-line: rgba(148, 163, 184, 0.16);
 
-  --ambient-orb-blue: rgba(0, 143, 208, 0.18);
-  --ambient-orb-magenta: rgba(225, 20, 77, 0.13);
-  --ambient-orb-yellow: rgba(255, 194, 34, 0.16);
-  --ambient-grid-line: rgba(9, 13, 22, 0.045);
+  --ambient-orb-blue: rgba(0, 143, 208, 0.12);
+  --ambient-orb-magenta: rgba(225, 20, 77, 0.08);
+  --ambient-orb-yellow: rgba(255, 194, 34, 0.12);
+  --ambient-grid-line: rgba(11, 15, 26, 0.035);
 }
 
 .dark {
@@ -107,8 +107,16 @@
   --color-inverse-line: var(--color-inverse-line);
 
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 html {

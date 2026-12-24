@@ -16,6 +16,7 @@ import {
 import { PublicShell } from "@/components/PublicShell";
 import { HeroCanvasShowcase } from "@/components/HeroCanvasShowcase";
 import { ProcessShowcase } from "@/components/ProcessShowcase";
+import { IndustryShowcase } from "@/components/IndustryShowcase";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
@@ -68,67 +69,78 @@ export default function HomePage() {
   return (
     <PublicShell>
       <div className="overflow-x-hidden">
-        {/* 1. CINEMATIC EXECUTIVE HERO WITH BESPOKE 3D STUDIO ART */}
+        {/* 1. EDITORIAL LUXURY HERO WITH LIGHT-GALLERY & OBSIDIAN 3D SCULPTURES */}
         <section
           className="relative py-[var(--hero-y)] border-b border-line overflow-hidden"
           aria-labelledby="hero-heading"
         >
-          {/* Bespoke 3D architectural glass sculpture backdrop */}
+          {/* Adaptive 3D Studio Backdrop */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
           >
+            {/* Light mode gallery sculpture */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-gallery-light.jpg"
+              alt=""
+              className="block dark:hidden h-full w-full object-cover object-right opacity-85"
+            />
+            {/* Dark mode obsidian glass sculpture */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-canvas-art.jpg"
               alt=""
-              className="h-full w-full object-cover object-center opacity-25 dark:opacity-45 scale-105"
+              className="hidden dark:block h-full w-full object-cover object-center opacity-45 scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-page via-page/88 to-page/45" />
-            <div className="absolute inset-0 bg-gradient-to-t from-page via-transparent to-page/55" />
+            <div className="absolute inset-0 bg-gradient-to-r from-page via-page/88 to-page/20 dark:to-page/45" />
+            <div className="absolute inset-0 bg-gradient-to-t from-page via-transparent to-page/40" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6 space-y-7">
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/85 backdrop-blur-md px-3.5 py-1.5 shadow-2xs hero-enter">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-blue" />
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/90 backdrop-blur-md px-4 py-1.5 shadow-2xs hero-enter">
+                  <span className="flex items-center gap-1" aria-hidden="true">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-magenta" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-yellow" />
                   </span>
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-ink">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink">
                     {SITE.tagline}
                   </span>
                 </div>
 
                 <h1
                   id="hero-heading"
-                  className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold tracking-[-0.035em] text-ink leading-[1.03] hero-enter hero-delay-1"
+                  className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-bold tracking-[-0.035em] text-ink leading-[1.03] hero-enter hero-delay-1"
                 >
-                  We engineer{" "}
-                  <span className="text-brand-gradient">AI systems,</span>{" "}
-                  digital products &amp; brands that scale.
+                  We craft{" "}
+                  <span className="font-editorial text-[1.12em] font-normal text-brand-blue">
+                    unforgettable
+                  </span>{" "}
+                  brands, AI systems &amp; digital products.
                 </h1>
 
                 <p className="text-base sm:text-lg text-muted max-w-xl leading-relaxed hero-enter hero-delay-2">
-                  CANVASA is a full-service digital &amp; brand agency uniting
+                  CANVASA is a full-service brand and digital agency uniting
                   Vernacular Voice AI, full-stack engineering, performance
-                  growth, and executive brand craft under one roof.
+                  marketing, and timeless design under one roof.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3.5 pt-1 hero-enter hero-delay-3">
                   <Link
                     href="/quote"
-                    className="btn-motion btn-glow inline-flex items-center justify-center font-semibold rounded-full bg-brand-blue text-white hover:bg-brand-blue-hover text-sm sm:text-base px-7 py-3.5 gap-2 w-full sm:w-auto"
+                    className="btn-motion inline-flex items-center justify-center font-semibold rounded-full bg-ink text-page hover:opacity-90 text-sm sm:text-base px-7 py-3.5 gap-2 shadow-md w-full sm:w-auto"
                   >
                     <span>Start Your Project</span>
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/portfolio"
-                    className="btn-motion inline-flex items-center justify-center font-semibold rounded-full border border-line bg-surface/85 backdrop-blur-md text-ink hover:bg-surface-raised text-sm sm:text-base px-7 py-3.5 gap-2 w-full sm:w-auto"
+                    className="btn-motion inline-flex items-center justify-center font-semibold rounded-full border border-line bg-surface/90 backdrop-blur-md text-ink hover:bg-surface-raised text-sm sm:text-base px-7 py-3.5 gap-2 w-full sm:w-auto"
                   >
-                    <span>View Blueprints</span>
+                    <span>Explore Blueprints</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </Link>
                 </div>
@@ -139,7 +151,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Studio Stats Strip */}
+            {/* Editorial Metrics Strip */}
             <div
               data-reveal=""
               className="mt-14 pt-8 border-t border-line grid grid-cols-2 lg:grid-cols-4 gap-6"
@@ -149,7 +161,7 @@ export default function HomePage() {
                   <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
                     {stat.value}
                   </p>
-                  <p className="font-mono text-xs text-muted">{stat.label}</p>
+                  <p className="text-xs sm:text-sm text-muted">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -159,17 +171,17 @@ export default function HomePage() {
         {/* 2. ECOSYSTEM & TECHNOLOGY AUTHORITY BAR */}
         <section
           aria-label="Technology and growth ecosystem"
-          className="border-b border-line bg-surface/75 backdrop-blur-md py-5"
+          className="border-b border-line bg-surface py-5"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted shrink-0">
-              BUILT ON MODERN STACKS
+              ENGINEERED WITH MODERN STACKS
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2">
               {TECH_ECOSYSTEM.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-line bg-page/80 px-3 py-1 font-mono text-[11px] font-medium text-ink/90"
+                  className="rounded-full border border-line bg-page px-3.5 py-1 font-mono text-[11px] font-medium text-ink/90"
                 >
                   {tech}
                 </span>
@@ -194,9 +206,12 @@ export default function HomePage() {
                 </p>
                 <h2
                   id="services-overview-heading"
-                  className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]"
+                  className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.06]"
                 >
-                  Four specialized studios. One unified partner.
+                  Four specialized studios.{" "}
+                  <span className="font-editorial text-[1.1em] font-normal text-brand-blue">
+                    One unified partner.
+                  </span>
                 </h2>
                 <p className="text-sm sm:text-base text-muted leading-relaxed">
                   Engage CANVASA for a single focused practice or combine AI
@@ -206,7 +221,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/services"
-                className="btn-motion shrink-0 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-raised"
+                className="btn-motion shrink-0 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-raised shadow-2xs"
               >
                 <span>Full Service Catalog</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -214,7 +229,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--grid-gap)]">
-              {/* Pillar 1: AI Automations (7 cols) */}
+              {/* Pillar 1 */}
               <div data-reveal="" className="lg:col-span-7">
                 <Link
                   href={`/services#${SERVICE_PILLARS[0].id}`}
@@ -222,7 +237,7 @@ export default function HomePage() {
                 >
                   <SpotlightCard
                     accent="blue"
-                    className="h-full rounded-3xl p-6 sm:p-8"
+                    className="h-full rounded-3xl p-6 sm:p-8 shadow-2xs"
                   >
                     <div className="flex flex-col justify-between gap-6 h-full">
                       <div className="space-y-4">
@@ -241,7 +256,7 @@ export default function HomePage() {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-line bg-page/85 p-4 flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="rounded-2xl border border-line bg-page p-4 flex flex-wrap items-center justify-between gap-2.5">
                         {[
                           "Vernacular Voice AI",
                           "Enterprise RAG",
@@ -262,7 +277,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Pillar 2: Web & App Development (5 cols) */}
+              {/* Pillar 2 */}
               <div data-reveal="" className="lg:col-span-5">
                 <Link
                   href={`/services#${SERVICE_PILLARS[1].id}`}
@@ -270,7 +285,7 @@ export default function HomePage() {
                 >
                   <SpotlightCard
                     accent="magenta"
-                    className="h-full rounded-3xl p-6 sm:p-8"
+                    className="h-full rounded-3xl p-6 sm:p-8 shadow-2xs"
                   >
                     <div className="flex flex-col justify-between gap-6 h-full">
                       <div className="space-y-4">
@@ -310,7 +325,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Pillar 3: Performance & Growth Marketing (5 cols) */}
+              {/* Pillar 3 */}
               <div data-reveal="" className="lg:col-span-5">
                 <Link
                   href={`/services#${SERVICE_PILLARS[2].id}`}
@@ -318,13 +333,13 @@ export default function HomePage() {
                 >
                   <SpotlightCard
                     accent="yellow"
-                    className="h-full rounded-3xl p-6 sm:p-8"
+                    className="h-full rounded-3xl p-6 sm:p-8 shadow-2xs"
                   >
                     <div className="flex flex-col justify-between gap-6 h-full">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="inline-flex items-center gap-2 rounded-full bg-brand-yellow/15 px-3 py-1 font-mono text-xs font-semibold text-brand-yellow">
-                            <TrendingUp className="w-3.5 h-3.5" />
+                          <span className="inline-flex items-center gap-2 rounded-full bg-brand-yellow/15 px-3 py-1 font-mono text-xs font-semibold text-ink dark:text-brand-yellow">
+                            <TrendingUp className="w-3.5 h-3.5 text-brand-yellow" />
                             03 · {SERVICE_PILLARS[2].areaCount}
                           </span>
                           <ArrowUpRight className="card-link-arrow w-5 h-5 text-muted" />
@@ -358,7 +373,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Pillar 4: Branding & Digital Marketing (7 cols) */}
+              {/* Pillar 4 */}
               <div data-reveal="" className="lg:col-span-7">
                 <Link
                   href={`/services#${SERVICE_PILLARS[3].id}`}
@@ -366,7 +381,7 @@ export default function HomePage() {
                 >
                   <SpotlightCard
                     accent="ink"
-                    className="h-full rounded-3xl p-6 sm:p-8"
+                    className="h-full rounded-3xl p-6 sm:p-8 shadow-2xs"
                   >
                     <div className="flex flex-col justify-between gap-6 h-full">
                       <div className="space-y-4">
@@ -385,7 +400,7 @@ export default function HomePage() {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-line bg-page/85 p-4 flex flex-wrap items-center justify-between gap-4">
+                      <div className="rounded-2xl border border-line bg-page p-4 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex items-center gap-2">
                           <span className="w-6 h-6 rounded-md bg-[#008FD0]" />
                           <span className="w-6 h-6 rounded-md bg-[#E1144D]" />
@@ -418,27 +433,31 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. BESPOKE 3D VISUAL PORTFOLIO SHOWCASE */}
+        {/* 4. MUSEUM-GRADE DARK GALLERY SHOWCASE FOR 3D BLUEPRINTS */}
         <section
-          className="py-[var(--section-y)] bg-surface-raised/45 border-b border-line"
+          className="py-[var(--section-y)] bg-inverse text-inverse-ink border-b border-inverse-line relative overflow-hidden"
           aria-labelledby="portfolio-preview-heading"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div
               data-reveal=""
               className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-[var(--header-gap)]"
             >
               <div className="space-y-3 max-w-2xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-link">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-blue">
                   02 / FEATURED BLUEPRINTS
                 </p>
                 <h2
                   id="portfolio-preview-heading"
-                  className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]"
+                  className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-inverse-ink leading-[1.06]"
                 >
-                  Launch-ready vertical systems.
+                  Launch-ready{" "}
+                  <span className="font-editorial text-[1.12em] font-normal text-brand-yellow">
+                    vertical
+                  </span>{" "}
+                  systems.
                 </h2>
-                <p className="text-sm sm:text-base text-muted leading-relaxed">
+                <p className="text-sm sm:text-base text-inverse-muted leading-relaxed">
                   Accelerate time-to-market with our pre-architected mobile
                   apps, real estate discovery portals, and WhatsApp commerce
                   engines — customized end-to-end for your brand.
@@ -446,7 +465,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/portfolio"
-                className="btn-motion shrink-0 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-raised"
+                className="btn-motion shrink-0 inline-flex items-center gap-2 rounded-full border border-inverse-line bg-inverse-raised px-5 py-2.5 text-sm font-semibold text-inverse-ink hover:border-white/30"
               >
                 <span>View All 8 Blueprints</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -455,79 +474,110 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-[var(--grid-gap)]">
               {featuredBlueprints.map((item) => (
-                <div key={item.id} data-reveal="">
-                  <SpotlightCard
-                    accent={item.accent}
-                    className="h-full rounded-3xl overflow-hidden"
-                  >
-                    {item.image ? (
-                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-[#080B14]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                        <span className="absolute bottom-3 left-4 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
-                          {item.subtitle}
-                        </span>
-                      </div>
-                    ) : null}
+                <div
+                  key={item.id}
+                  data-reveal=""
+                  className="group h-full flex flex-col rounded-3xl border border-inverse-line bg-inverse-raised/90 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/50 shadow-2xl"
+                >
+                  {item.image ? (
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-inverse-line bg-[#080B14]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                      <span className="absolute bottom-3 left-4 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+                        {item.subtitle}
+                      </span>
+                    </div>
+                  ) : null}
 
-                    <div className="p-6 flex flex-col justify-between gap-5 flex-1">
-                      <div className="space-y-2.5">
-                        <h3 className="font-display text-xl font-bold text-ink">
-                          {item.title}
-                        </h3>
-                        {item.badges && item.badges.length > 0 ? (
-                          <div className="flex flex-wrap gap-1.5">
-                            {item.badges.map((badge) => (
-                              <span
-                                key={badge}
-                                className="rounded-full bg-tint-blue border border-brand-blue/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-link"
-                              >
-                                {badge}
-                              </span>
-                            ))}
-                          </div>
-                        ) : null}
-                        <p className="text-sm text-muted leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-
-                      <div className="space-y-4 pt-4 border-t border-line">
+                  <div className="p-6 flex flex-col justify-between gap-5 flex-1">
+                    <div className="space-y-2.5">
+                      <h3 className="font-display text-xl font-bold text-inverse-ink">
+                        {item.title}
+                      </h3>
+                      {item.badges && item.badges.length > 0 ? (
                         <div className="flex flex-wrap gap-1.5">
-                          {item.features.map((feat) => (
+                          {item.badges.map((badge) => (
                             <span
-                              key={feat}
-                              className="rounded-full border border-line bg-surface-raised px-2.5 py-0.5 text-[11px] font-medium text-ink/90"
+                              key={badge}
+                              className="rounded-full bg-brand-blue/15 border border-brand-blue/30 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-300"
                             >
-                              {feat}
+                              {badge}
                             </span>
                           ))}
                         </div>
-                        <Link
-                          href={`/quote?template=${encodeURIComponent(item.title)}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-link hover:underline"
-                        >
-                          <span>Launch with this blueprint</span>
-                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </Link>
-                      </div>
+                      ) : null}
+                      <p className="text-sm text-inverse-muted leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
-                  </SpotlightCard>
+
+                    <div className="space-y-4 pt-4 border-t border-inverse-line">
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.features.map((feat) => (
+                          <span
+                            key={feat}
+                            className="rounded-full border border-inverse-line bg-inverse px-2.5 py-0.5 text-[11px] font-medium text-inverse-ink/90"
+                          >
+                            {feat}
+                          </span>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/quote?template=${encodeURIComponent(item.title)}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:underline"
+                      >
+                        <span>Launch with this blueprint</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 5. HOW WE DELIVER + AGENCY STANDARDS */}
+        {/* 5. SOLUTIONS BY INDUSTRY (INTERACTIVE) */}
         <section
           className="py-[var(--section-y)] border-b border-line"
+          aria-labelledby="industries-heading"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal="" className="max-w-2xl space-y-3 mb-[var(--header-gap)]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-link">
+                03 / INDUSTRIES WE SERVE
+              </p>
+              <h2
+                id="industries-heading"
+                className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.06]"
+              >
+                Built for your{" "}
+                <span className="font-editorial text-[1.12em] font-normal text-brand-blue">
+                  category
+                </span>{" "}
+                from day one.
+              </h2>
+              <p className="text-sm sm:text-base text-muted leading-relaxed">
+                Select your sector to see how CANVASA combines AI, software,
+                growth, and brand craft for measurable commercial impact.
+              </p>
+            </div>
+
+            <div data-reveal="">
+              <IndustryShowcase />
+            </div>
+          </div>
+        </section>
+
+        {/* 6. DELIVERY OPERATING SYSTEM + AGENCY STANDARDS */}
+        <section
+          className="py-[var(--section-y)] bg-surface-raised/55 border-b border-line"
           aria-labelledby="process-heading"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
@@ -537,13 +587,17 @@ export default function HomePage() {
             >
               <div className="space-y-3 max-w-2xl">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-link">
-                  03 / DELIVERY OPERATING SYSTEM
+                  04 / DELIVERY OPERATING SYSTEM
                 </p>
                 <h2
                   id="process-heading"
-                  className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]"
+                  className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.06]"
                 >
-                  Rooted in India. Engineered to global standards.
+                  Rooted in India. Engineered to{" "}
+                  <span className="font-editorial text-[1.1em] font-normal text-brand-blue">
+                    global
+                  </span>{" "}
+                  standards.
                 </h2>
                 <p className="text-sm sm:text-base text-muted leading-relaxed">
                   A transparent, sprint-driven execution model that connects
@@ -571,7 +625,7 @@ export default function HomePage() {
                   <div key={item.title} data-reveal="">
                     <SpotlightCard
                       accent={item.accent}
-                      className="h-full rounded-3xl p-6 space-y-3"
+                      className="h-full rounded-3xl p-6 space-y-3 shadow-2xs"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
@@ -593,10 +647,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. KINETIC CAPABILITIES MARQUEE */}
+        {/* 7. KINETIC CAPABILITIES MARQUEE */}
         <section
           aria-label="Core capabilities ticker"
-          className="border-b border-line bg-surface/70 backdrop-blur-md py-4"
+          className="border-b border-line bg-surface py-4"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="services-strip">
@@ -606,7 +660,7 @@ export default function HomePage() {
                     <li key={item.label} className="shrink-0">
                       <Link
                         href={item.href}
-                        className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold text-ink hover:border-brand-blue/60 hover:text-link transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2.5 rounded-full border border-line bg-page px-4 py-1.5 text-xs font-semibold text-ink hover:border-brand-blue/60 hover:text-link transition-colors whitespace-nowrap"
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 ${
@@ -629,7 +683,7 @@ export default function HomePage() {
                 >
                   {MARQUEE_SERVICES.map((item, idx) => (
                     <li key={`dup-${item.label}`} className="shrink-0">
-                      <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold text-ink whitespace-nowrap">
+                      <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-page px-4 py-1.5 text-xs font-semibold text-ink whitespace-nowrap">
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                             idx % 3 === 0
@@ -649,19 +703,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. GROW WITH CANVASA (TALENT & PARTNERS SPLIT) */}
+        {/* 8. GROW WITH CANVASA (TALENT & PARTNERS SPLIT) */}
         <section
-          className="py-[var(--section-y)] bg-surface-raised/45 border-b border-line"
+          className="py-[var(--section-y)] border-b border-line"
           aria-labelledby="programs-cta-heading"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div data-reveal="" className="max-w-2xl space-y-3 mb-[var(--header-gap)]">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-link">
-                04 / GROW WITH CANVASA
+                05 / GROW WITH CANVASA
               </p>
               <h2
                 id="programs-cta-heading"
-                className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]"
+                className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.06]"
               >
                 Programs for emerging builders &amp; referral partners.
               </h2>
@@ -675,7 +729,7 @@ export default function HomePage() {
                 >
                   <SpotlightCard
                     accent="blue"
-                    className="h-full rounded-3xl p-7 sm:p-8"
+                    className="h-full rounded-3xl p-7 sm:p-8 shadow-2xs"
                   >
                     <div className="flex flex-col justify-between gap-6 h-full">
                       <div className="space-y-4">
@@ -722,7 +776,7 @@ export default function HomePage() {
                 >
                   <SpotlightCard
                     accent="magenta"
-                    className="h-full rounded-3xl p-7 sm:p-8"
+                    className="h-full rounded-3xl p-7 sm:p-8 shadow-2xs"
                   >
                     <div className="flex flex-col justify-between gap-6 h-full">
                       <div className="space-y-4">
@@ -769,21 +823,24 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. EXECUTIVE FAQ */}
+        {/* 9. EXECUTIVE FAQ */}
         <section
-          className="py-[var(--section-y)] border-b border-line"
+          className="py-[var(--section-y)] bg-surface-raised/45 border-b border-line"
           aria-labelledby="faq-heading"
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div data-reveal="" className="text-center space-y-3">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-link">
-                05 / COMMON QUESTIONS
+                06 / COMMON QUESTIONS
               </p>
               <h2
                 id="faq-heading"
                 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink"
               >
-                Everything you need to know before we start.
+                Everything you need to know{" "}
+                <span className="font-editorial text-[1.1em] font-normal text-brand-blue">
+                  before we start.
+                </span>
               </h2>
             </div>
             <div data-reveal="">
@@ -792,8 +849,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 9. STATEMENT CORNER-BRACKET CTA */}
-        <FinalCtaSection />
+        {/* 10. STATEMENT CORNER-BRACKET CTA */}
+        <FinalCtaSection eyebrow="07 / START A PROJECT" />
       </div>
     </PublicShell>
   );

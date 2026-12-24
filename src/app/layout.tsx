@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Instrument_Serif,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
   Space_Grotesk,
@@ -13,6 +14,14 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -35,7 +44,7 @@ export const metadata: Metadata = {
     default: `${SITE.name} | ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
   },
-  description: `${SITE.name} — ${SITE.tagline} Next-generation brand, AI automation, digital engineering, and performance growth agency.`,
+  description: `${SITE.name} — ${SITE.tagline} Full-service brand, AI automation, digital engineering, and performance growth agency.`,
   icons: {
     icon: "/icon.svg",
   },
@@ -44,7 +53,7 @@ export const metadata: Metadata = {
 const themeInitScript = `(() => {
   try {
     const root = document.documentElement;
-    const saved = localStorage.getItem("canvasa-theme") || "dark";
+    const saved = localStorage.getItem("canvasa-theme-v2") || "light";
     const resolved = saved === "system"
       ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
       : saved;
@@ -62,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased dark ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`h-full antialiased light ${spaceGrotesk.variable} ${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans bg-page text-ink">
