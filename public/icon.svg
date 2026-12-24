@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <path d="M12 12H24V16H16V28H12V12Z" fill="#008FD0"/>
+  <path d="M52 12V24H48V16H36V12H52Z" fill="#E1144D"/>
+  <path d="M12 52V40H16V48H28V52H12Z" fill="#FFC222"/>
+  <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-style="italic" font-size="24" fill="#0F172A">C</text>
+</svg>
