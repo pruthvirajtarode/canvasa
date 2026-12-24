@@ -112,7 +112,7 @@ export function HeroCanvasShowcase() {
         }}
       />
 
-      <div className="relative rounded-3xl border border-line bg-surface/95 backdrop-blur-xl p-5 sm:p-6 shadow-2xl overflow-hidden">
+      <div className="relative rounded-3xl border border-line bg-surface/82 backdrop-blur-2xl p-5 sm:p-6 shadow-2xl overflow-hidden">
         {/* Corner brackets */}
         <span
           aria-hidden="true"

@@ -77,24 +77,24 @@ export default function HomePage() {
           {/* Adaptive 3D Studio Backdrop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white dark:bg-page"
           >
-            {/* Light mode gallery sculpture */}
+            {/* Light mode crystal-clear 3D glass ribbon & prism artwork */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-gallery-light.jpg"
               alt=""
-              className="block dark:hidden h-full w-full object-cover object-right opacity-85"
+              className="block dark:hidden h-full w-full object-cover object-right opacity-100"
             />
             {/* Dark mode obsidian glass sculpture */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-canvas-art.jpg"
               alt=""
-              className="hidden dark:block h-full w-full object-cover object-center opacity-45 scale-105"
+              className="hidden dark:block h-full w-full object-cover object-center opacity-75"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-page via-page/88 to-page/20 dark:to-page/45" />
-            <div className="absolute inset-0 bg-gradient-to-t from-page via-transparent to-page/40" />
+            <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-page/85 via-page/55 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-page to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
